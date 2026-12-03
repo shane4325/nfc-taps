@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Business Name - Connect & Review</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      background: #f4f5f7;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 400px;
+      padding: 32px 24px;
+      border-radius: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .logo {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      display: block;
+      background: #f9fafb;
+      border: 1px solid #eee;
+    }
+    h1 { font-size: 22px; color: #111; margin-bottom: 6px; }
+    p { font-size: 14px; color: #666; margin-bottom: 24px; }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+    .btn:active { transform: scale(0.98); opacity: 0.9; }
+    .google { background: #4285F4; }
+    .contact { background: #10b981; }
+    .instagram { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+    .facebook { background: #1877F2; }
+    .tiktok { background: #000000; }
+    .website { background: #374151; }
+    .footer { margin-top: 18px; font-size: 12px; color: #aaa; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <!-- 1. UPLOAD logo.png INTO THIS SAME FOLDER ON GITHUB -->
+    <img src="logo.png" alt="Business Logo" class="logo">
+
+    <!-- 2. EDIT BUSINESS NAME & TAGLINE -->
+    <h1>Joe's Coffee Shop</h1>
+    <p>Tap below to save our info, leave a review, or follow us!</p>
+
+    <!-- 3. PRIMARY ACTIONS -->
+    <a href="https://g.page" class="btn google" target="_blank">⭐ Leave a Google Review</a>
+    <button onclick="downloadVCard()" class="btn contact">📇 Save to Contacts</button>
+
+    <!-- 4. SOCIAL MEDIA LINKS (Delete any you don't need) -->
+    <a href="https://instagram.com" class="btn instagram" target="_blank">📸 Follow on Instagram</a>
+    <a href="https://facebook.com" class="btn facebook" target="_blank">👍 Follow on Facebook</a>
+    <a href="https://tiktok.com" class="btn tiktok" target="_blank">🎵 Follow on TikTok</a>
+    <a href="https://yourclientwebsite.com" class="btn website" target="_blank">🌐 Visit Our Website</a>
+
+    <div class="footer">Powered by YourBrand</div>
+  </div>
+
+  <!-- 5. EDIT CONTACT DETAILS FOR THE "SAVE TO CONTACTS" BUTTON -->
+  <script>
+    function downloadVCard() {
+      const contact = {
+        name: "Joe's Coffee Shop",
+        phone: "+1-555-123-4567",
+        email: "hello@joescoffee.com",
+        website: "https://joescoffee.com",
+        address: "123 Main St, Orlando, FL 32801"
+      };
+
+      const vcard = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        `FN:${contact.name}`,
+        `ORG:${contact.name}`,
+        `TEL;TYPE=WORK,VOICE:${contact.phone}`,
+        `EMAIL;TYPE=PREF,INTERNET:${contact.email}`,
+        `URL:${contact.website}`,
+        `ADR;TYPE=WORK:;;${contact.address}`,
+        "END:VCARD"
+      ].join("\n");
+
+      const blob = new Blob([vcard], { type: "text/vcard" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "contact.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+  </script>
+
+</body>
+</html>
